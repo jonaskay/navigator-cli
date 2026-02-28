@@ -1,7 +1,7 @@
 import Agent from '../agent.js'
 import IssueStore from '../issue-store.js'
 import {generateDonePrompt, generateNextPrompt, generateStartupPrompt} from '../prompts.js'
-import Terminal from '../terminal.js'
+import Terminal from '../terminal/terminal.js'
 import {SessionConfig} from './config.js'
 
 export default class Session {

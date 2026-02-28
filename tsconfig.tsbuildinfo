@@ -1,1 +1,1 @@
-{"root":["./src/index.ts","./src/commands/navigate.ts","./src/commands/hello/index.ts","./src/commands/hello/world.ts","./src/lib/agent.ts","./src/lib/prompts.ts","./src/lib/session.ts","./src/lib/terminal.ts"],"version":"5.9.3"}
+{"root":["./src/index.ts","./src/commands/navigate.ts","./src/commands/hello/index.ts","./src/commands/hello/world.ts","./src/lib/agent.ts","./src/lib/issue-store.ts","./src/lib/prompts.ts","./src/lib/session/config.ts","./src/lib/session/session.ts","./src/lib/terminal/markdown.ts","./src/lib/terminal/terminal.ts"],"version":"5.9.3"}

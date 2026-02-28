@@ -1,5 +1,7 @@
 import * as readline from 'node:readline'
 
+import parseMarkdown from './markdown.js'
+
 export default class Terminal {
   rl: readline.Interface
 
@@ -30,6 +32,6 @@ export default class Terminal {
   }
 
   write(text: string) {
-    process.stdout.write(text)
+    process.stdout.write(parseMarkdown(text))
   }
 }

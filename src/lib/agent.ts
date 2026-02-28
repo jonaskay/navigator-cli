@@ -1,6 +1,6 @@
 import {Codex, Thread} from '@openai/codex-sdk'
 
-import Terminal from './terminal.js'
+import Terminal from './terminal/terminal.js'
 
 export default class Agent {
   terminal: Terminal
@@ -30,7 +30,7 @@ export default class Agent {
         }
 
         case 'turn.started': {
-          this.terminal.write('Generating...\n\n')
+          this.terminal.write('Navigating...\n\n')
           break
         }
       }
