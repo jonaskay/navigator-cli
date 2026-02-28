@@ -8,6 +8,8 @@ export default class Navigate extends Command {
   static examples = ['<%= config.bin %> <%= command.id %>']
 
   async run(): Promise<void> {
+    await this.parse(Navigate)
+
     const session = new Session(config)
     await session.start()
   }
