@@ -1,6 +1,6 @@
 import Agent from '../agent.js'
 import IssueStore from '../issue-store.js'
-import {generateNextPrompt, generateStartupPrompt} from '../prompts.js'
+import {generateDonePrompt, generateNextPrompt, generateStartupPrompt} from '../prompts.js'
 import Terminal from '../terminal.js'
 import {SessionConfig} from './config.js'
 
@@ -27,6 +27,10 @@ export default class Session {
 
       const trimmed = input.trim()
       if (!trimmed) return run()
+
+      if (trimmed === 'done') {
+        await this.agent.run(generateDonePrompt())
+      }
 
       if (trimmed === 'next') {
         await this.agent.run(generateNextPrompt(this.issueStore.directory))
