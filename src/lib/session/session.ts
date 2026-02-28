@@ -28,11 +28,15 @@ export default class Session {
       const trimmed = input.trim()
       if (!trimmed) return run()
 
-      if (trimmed === 'done') {
+      const command = trimmed.toLowerCase()
+      if (command === 'exit' || command === 'quit') return
+
+      if (command === 'done') {
         await this.agent.run(generateDonePrompt())
+        return run()
       }
 
-      if (trimmed === 'next') {
+      if (command === 'next') {
         await this.agent.run(generateNextPrompt(this.issueStore.directory))
         return run()
       }
@@ -41,6 +45,10 @@ export default class Session {
       return run()
     }
 
-    await run()
+    try {
+      await run()
+    } finally {
+      this.terminal.close()
+    }
   }
 }

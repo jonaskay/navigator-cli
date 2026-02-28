@@ -13,8 +13,20 @@ export default class Terminal {
 
   ask(): Promise<null | string> {
     return new Promise((resolve) => {
-      this.rl.question('\n> ', resolve)
+      function onClose() {
+        resolve(null)
+      }
+
+      this.rl.once('close', onClose)
+      this.rl.question('\n> ', (answer) => {
+        this.rl.removeListener('close', onClose)
+        resolve(answer)
+      })
     })
+  }
+
+  close() {
+    this.rl.close()
   }
 
   write(text: string) {
