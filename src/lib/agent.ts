@@ -8,6 +8,7 @@ export default class Agent {
 
   constructor(terminal: Terminal) {
     const codex = new Codex({
+      // eslint-disable-next-line camelcase
       config: {sandbox_mode: 'workspace-write'},
     })
     this.thread = codex.startThread()
@@ -19,14 +20,17 @@ export default class Agent {
     const {events} = await this.thread.runStreamed(prompt)
     for await (const event of events) {
       switch (event.type) {
-        case 'turn.started':
-          this.terminal.write('Generating...\n\n')
-          break
         case 'item.completed': {
-          const item = event.item
+          const {item} = event
           if (item.type === 'agent_message') {
             this.terminal.write(item.text)
           }
+
+          break
+        }
+
+        case 'turn.started': {
+          this.terminal.write('Generating...\n\n')
           break
         }
       }

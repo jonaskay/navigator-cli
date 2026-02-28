@@ -1,6 +1,6 @@
 import Agent from '../agent.js'
 import IssueStore from '../issue-store.js'
-import {generateStartupPrompt} from '../prompts.js'
+import {generateNextPrompt, generateStartupPrompt} from '../prompts.js'
 import Terminal from '../terminal.js'
 import {SessionConfig} from './config.js'
 
@@ -16,19 +16,27 @@ export default class Session {
     this.issueStore = new IssueStore(config.issuesDirectory)
 
     if (this.issueStore.isEmpty()) {
-      this.agent.run(generateStartupPrompt(config.issuesDirectory))
+      this.agent.run(generateStartupPrompt(this.issueStore.directory))
     }
   }
 
   async start() {
-    while (true) {
+    const run = async (): Promise<void> => {
       const input = await this.terminal.ask()
-      if (input === null) break
+      if (input === null) return
 
       const trimmed = input.trim()
-      if (!trimmed) continue
+      if (!trimmed) return run()
+
+      if (trimmed === 'next') {
+        await this.agent.run(generateNextPrompt(this.issueStore.directory))
+        return run()
+      }
 
       await this.agent.run(trimmed)
+      return run()
     }
+
+    await run()
   }
 }

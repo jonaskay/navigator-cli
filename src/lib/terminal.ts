@@ -11,7 +11,7 @@ export default class Terminal {
     })
   }
 
-  ask(): Promise<string | null> {
+  ask(): Promise<null | string> {
     return new Promise((resolve) => {
       this.rl.question('\n> ', resolve)
     })
