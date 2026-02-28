@@ -14,13 +14,13 @@ export default class Session {
     this.agent = new Agent(this.terminal)
 
     this.issueStore = new IssueStore(config.issuesDirectory)
-
-    if (this.issueStore.isEmpty()) {
-      this.agent.run(generateStartupPrompt(this.issueStore.directory))
-    }
   }
 
   async start() {
+    if (this.issueStore.isEmpty()) {
+      await this.agent.run(generateStartupPrompt(this.issueStore.directory))
+    }
+
     const run = async (): Promise<void> => {
       const input = await this.terminal.ask()
       if (input === null) return
