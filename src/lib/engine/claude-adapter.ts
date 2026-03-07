@@ -22,7 +22,37 @@ export default class ClaudeAdapter implements SDKAdapter {
   private mapEvent(event: SDKMessage): CanonicalEvent | null {
     switch (event.type) {
       case 'assistant': {
-        return {content: event.message.content.find((c: ContentBlock) => c.type === 'text'), type: 'agent_message'}
+        return {
+          content: event.message.content.find((c: ContentBlock) => c.type === 'text').text,
+          type: 'sdk.message.received',
+        }
+      }
+
+      case 'rate_limit_event': {
+        return {
+          content: event.rate_limit_info.toString(),
+          type: 'sdk.debug.received',
+        }
+      }
+
+      case 'result': {
+        if (event.subtype === 'success') {
+          return {
+            type: 'sdk.work.completed',
+          }
+        }
+
+        return null
+      }
+
+      case 'system': {
+        if (event.subtype === 'init') {
+          return {
+            type: 'sdk.init.started',
+          }
+        }
+
+        return null
       }
 
       default: {

@@ -33,10 +33,22 @@ export default class CodexAdapter implements SDKAdapter {
       case 'item.completed': {
         const {item} = event
         if (item.type === 'agent_message') {
-          return {content: item.text, type: 'agent_message'}
+          return {content: item.text, type: 'sdk.message.received'}
         }
 
         return null
+      }
+
+      case 'thread.started': {
+        return {type: 'sdk.init.started'}
+      }
+
+      case 'turn.completed': {
+        return {type: 'sdk.work.completed'}
+      }
+
+      case 'turn.started': {
+        return {type: 'sdk.work.started'}
       }
 
       default: {
